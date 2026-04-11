@@ -9,7 +9,11 @@ import CourseRoutes from "./(kambaz)/courses/routes.js";
 import UserRoutes from "./(kambaz)/users/routes.js";
 import ModuleRoutes from "./(kambaz)/modules/routes.js";
 import EnrollmentRoutes from './(kambaz)/enrollments/routes.js';
+import mongoose from "mongoose";
 
+
+const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb+srv://boyajians_db_user:Cooper5678@kambaz.dgwzcgj.mongodb.net/?appName=Kambaz"
+mongoose.connect(CONNECTION_STRING);
 const app = express()
 app.use(cors({
    credentials: true,

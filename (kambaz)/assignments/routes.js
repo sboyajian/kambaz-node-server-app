@@ -1,41 +1,38 @@
-import AssignmentsDao from "./assignmentsDao.js";
+import AssignmentsDao from "./dao.js";
 
-export default function assignmentRoutes(app, db) {
-  const dao = AssignmentsDao(db);
+export default function assignmentRoutes(app) {
+  const dao = AssignmentsDao();
 
-  app.get("/api/courses/:courseId/assignments", (req, res) => {
+  app.get("/api/courses/:courseId/assignments", async (req, res) => {
     const { courseId } = req.params;
-    const assignments = dao.findAssignmentsForCourse(courseId);
+    const assignments = await dao.findAssignmentsForCourse(courseId);
     res.json(assignments);
   });
 
-  app.get("/api/courses/:courseId/assignments/:assignmentId", (req, res) => {
+  app.get("/api/courses/:courseId/assignments/:assignmentId", async (req, res) => {
     const { assignmentId } = req.params;
-    const assignment = dao.findAssignmentById(assignmentId);
+    const assignment = await dao.findAssignmentById(assignmentId);
     if (!assignment) return res.status(404).json({ error: "Not found" });
     res.json(assignment);
   });
 
-  app.post("/api/courses/:courseId/assignments", (req, res) => {
+  app.post("/api/courses/:courseId/assignments", async (req, res) => {
     const { courseId } = req.params;
     const assignment = { ...req.body, course: courseId };
-    const newAssignment = dao.createAssignment(assignment);
+    const newAssignment = await dao.createAssignment(assignment);
     res.status(201).json(newAssignment);
   });
 
-  app.put("/api/courses/:courseId/assignments/:assignmentId", (req, res) => {
+  app.put("/api/courses/:courseId/assignments/:assignmentId", async (req, res) => {
     const { assignmentId } = req.params;
-    const updated = dao.updateAssignment(assignmentId, req.body);
+    const updated = await dao.updateAssignment(assignmentId, req.body);
     if (!updated) return res.status(404).json({ error: "Not found" });
     res.json(updated);
   });
 
-  app.delete(
-    "/api/courses/:courseId/assignments/:assignmentId",
-    (req, res) => {
-      const { assignmentId } = req.params;
-      dao.deleteAssignment(assignmentId);
-      res.sendStatus(204);
-    }
-  );
+app.delete("/api/assignments/:assignmentId", async (req, res) => {
+  const { assignmentId } = req.params;
+  const status = await dao.deleteAssignment(assignmentId);
+  res.sendStatus(204);
+});
 }

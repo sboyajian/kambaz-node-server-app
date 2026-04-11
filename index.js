@@ -9,8 +9,8 @@ import CourseRoutes from "./(kambaz)/courses/routes.js";
 import UserRoutes from "./(kambaz)/users/routes.js";
 import ModuleRoutes from "./(kambaz)/modules/routes.js";
 import EnrollmentRoutes from './(kambaz)/enrollments/routes.js';
+import AssignmentRoutes from './(kambaz)/assignments/routes.js'; 
 import mongoose from "mongoose";
-
 
 const CONNECTION_STRING = process.env.DATABASE_CONNECTION_STRING || "mongodb+srv://boyajians_db_user:Cooper5678@kambaz.dgwzcgj.mongodb.net/?appName=Kambaz"
 mongoose.connect(CONNECTION_STRING);
@@ -34,13 +34,13 @@ if (process.env.SERVER_ENV !== "development") {
   };
 }
 app.use(session(sessionOptions));
-
 app.use(express.json());
 
 UserRoutes(app, db);
 CourseRoutes(app, db);
 ModuleRoutes(app, db);
 EnrollmentRoutes(app, db);
+AssignmentRoutes(app); 
 Lab5(app)
 Hello(app)
 app.listen(process.env.PORT || 4000)
